@@ -1,38 +1,30 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
+import React from 'react';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { AbstraxnProvider } from './src/abstraxn';
 
-function App() {
+import WalletScreen from './WalletScreen';
+
+// Set your Abstraxn API key (from https://www.npmjs.com/package/@abstraxn/signer-react)
+const ABSTRAXN_API_KEY = 'zuFW0w0vO89IZpTTKvGp03TurQcIhDJp';
+
+function App(): React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <AbstraxnProvider
+      config={{
+        apiKey: ABSTRAXN_API_KEY,
+        ui: { modal: true, onboardTitle: 'Sign In' },
+      }}
+    >
+      <View style={styles.container}>
+        <StatusBar
+          barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+          backgroundColor={isDarkMode ? 'black' : 'white'}
+        />
+        <WalletScreen />
+      </View>
+    </AbstraxnProvider>
   );
 }
 

@@ -1,0 +1,35 @@
+diff --git a/node_modules/@react-native/community-cli-plugin/dist/commands/start/runServer.js b/node_modules/@react-native/community-cli-plugin/dist/commands/start/runServer.js
+index 8a2260f..b04a2ed 100644
+--- a/node_modules/@react-native/community-cli-plugin/dist/commands/start/runServer.js
++++ b/node_modules/@react-native/community-cli-plugin/dist/commands/start/runServer.js
+@@ -22,6 +22,12 @@ var _metroCore = require("metro-core");
+ var _path = _interopRequireDefault(require("path"));
+ var _url = _interopRequireDefault(require("url"));
+ var _util = require("util");
++var styleText =
++  typeof _util.styleText === "function"
++    ? _util.styleText
++    : function (_style, text) {
++        return text;
++      };
+ function _interopRequireWildcard(e, t) {
+   if ("function" == typeof WeakMap)
+     var r = new WeakMap(),
+@@ -75,7 +81,7 @@ async function runServer(_argv, cliConfig, args) {
+     port,
+   });
+   console.info(
+-    (0, _util.styleText)(
++    styleText(
+       "blue",
+       `\nWelcome to React Native v${cliConfig.reactNativeVersion}`,
+     ),
+@@ -91,7 +97,7 @@ async function runServer(_argv, cliConfig, args) {
+     return;
+   } else if (serverStatus === "port_taken") {
+     console.error(
+-      `${(0, _util.styleText)("red", "error")}: Another process is running on port ${port}. Please terminate this ` +
++      `${styleText("red", "error")}: Another process is running on port ${port}. Please terminate this ` +
+         'process and try again, or use another port with "--port".',
+     );
+     return;
